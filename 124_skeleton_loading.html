@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skeleton Loading UI</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+        body {
+            background-color: #f0f2f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            color: #1c1e21;
+        }
+
+        .controls { margin-bottom: 20px; }
+        .controls button {
+             padding: 10px 20px;
+             font-size: 1rem;
+             border: none;
+             background: #1877f2;
+             color: white;
+             border-radius: 6px;
+             cursor: pointer;
+             font-weight: bold;
+        }
+
+        .card {
+            background: #fff;
+            width: 350px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Actual Content Styling */
+        .card-header { height: 200px; width: 100%; }
+        .card-header img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .card-content { padding: 20px; }
+        .card-title { font-size: 1.5rem; margin: 0 0 10px; font-weight: 700;}
+        .card-excerpt { color: #65676b; line-height: 1.5; margin: 0 0 20px;}
+        
+        .author-box { display: flex; align-items: center; gap: 15px;}
+        .profile-img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover;}
+        .author-info strong { display: block; font-size: 0.9rem;}
+        .author-info small { color: #65676b; font-size: 0.8rem;}
+
+        /* --- SKELETON SPECIFIC CLASSES --- */
+        
+        /* The shimmer animation */
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .skeleton {
+            background: #e4e6eb;
+            background-image: linear-gradient(
+                90deg,
+                rgba(255, 255, 255, 0) 0,
+                rgba(255, 255, 255, 0.4) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite linear;
+        }
+
+        .skeleton-text {
+            width: 100%;
+            height: 12px;
+            margin-bottom: 8px;
+            border-radius: 4px;
+        }
+
+        .skeleton-text.short { width: 60%; }
+        .skeleton-text.title { height: 25px; margin-bottom: 15px; width: 80%;}
+
+        /* Hide actual elements when loading */
+        .loading .actual { display: none; }
+        /* Hide skeleton elements when not loading */
+        .actual { display: block; }
+        .skeleton-el { display: none; }
+
+        .loading .skeleton-el { display: block; }
+
+    </style>
+</head>
+<body>
+
+    <div class="controls">
+        <button id="toggleBtn">Fetch Data (Simulate Delay)</button>
+    </div>
+
+    <!-- add 'loading' class to show skeleton -->
+    <div class="card loading" id="cardNode">
+        
+        <div class="card-header">
+            <!-- Skeleton header -->
+            <div class="skeleton skeleton-el" style="width:100%; height:100%;"></div>
+            
+            <!-- Actual header -->
+            <img class="actual" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=2072&auto=format&fit=crop" alt="Code">
+        </div>
+
+        <div class="card-content">
+            
+            <!-- Skeleton title -->
+            <div class="skeleton skeleton-text title skeleton-el"></div>
+            <!-- Actual title -->
+            <h3 class="card-title actual">Understanding Web Dev</h3>
+
+            <!-- Skeleton Excerpt -->
+            <div class="skeleton-el" style="margin-bottom: 20px;">
+                <div class="skeleton skeleton-text"></div>
+                <div class="skeleton skeleton-text"></div>
+                <div class="skeleton skeleton-text short"></div>
+            </div>
+
+            <!-- Actual Excerpt -->
+            <p class="card-excerpt actual">
+                Dive deep into modern frontend development techniques, frameworks, and architecture patterns for building scalable applications.
+            </p>
+
+            <div class="author-box">
+                <!-- Skeleton Profile -->
+                <div class="skeleton skeleton-el" style="width:40px; height:40px; border-radius:50%;"></div>
+                <!-- Actual profile -->
+                <img class="actual profile-img" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Author">
+                
+                <div class="author-info" style="flex:1;">
+                     <!-- Skeleton Texts -->
+                     <div class="skeleton skeleton-text skeleton-el" style="width: 40%;"></div>
+                     <div class="skeleton skeleton-text skeleton-el" style="width: 25%; margin-bottom: 0;"></div>
+                     
+                     <!-- Actual Texts -->
+                     <strong class="actual">John Smith</strong>
+                     <small class="actual">Oct 24, 2023</small>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        const toggleBtn = document.getElementById('toggleBtn');
+        const cardNode = document.getElementById('cardNode');
+
+        toggleBtn.addEventListener('click', () => {
+            // Put card in loading state
+            cardNode.classList.add('loading');
+            toggleBtn.disabled = true;
+            toggleBtn.innerText = "Loading...";
+
+            // Simulate API request delay (3s)
+            setTimeout(() => {
+                cardNode.classList.remove('loading');
+                toggleBtn.disabled = false;
+                toggleBtn.innerText = "Fetch Data Again";
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
